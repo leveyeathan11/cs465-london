@@ -86,5 +86,5 @@ export class EditTrip implements OnInit {
   }
   
   get f() { return this.editForm.controls; } 
-  
+
 }
