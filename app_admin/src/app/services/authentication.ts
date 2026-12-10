@@ -1,11 +1,11 @@
-import { Service } from '@angular/core';
 import { Inject, Injectable } from '@angular/core';
 import { BROWSER_STORAGE } from '../storage';
 import { User } from '../models/user';
 import { AuthResponse } from '../models/auth-response';
 import { TripData } from '../services/trip-data';
+import { Observable, tap } from 'rxjs';
 
-@Service()
+@Injectable({providedIn: 'root'})
 export class Authentication {
 
     // Setup our storage and service access 
@@ -94,19 +94,12 @@ export class Authentication {
     // information. Please Note: This method is nearly identical to the 
     // login method because the behavior of the API logs a new user in 
     // immediately upon registration 
-    public register(user: User, passwd: string): void {
-        this.tripDataService.register(user, passwd)
-            .subscribe({
-                next: (value: any) => {
-                    if (value) {
-                        console.log(value);
-                        this.authResp = value;
-                        this.saveToken(this.authResp.token);
-                    }
-                },
-                error: (error: any) => {
-                    console.log('Error: ' + error);
-                }
+    public register(user: User, passwd: string): Observable<AuthResponse> {
+        return this.tripDataService.register(user, passwd).pipe(
+            tap((value: AuthResponse) => {
+                this.authResp = value;
+                this.saveToken(value.token);
             })
+        );
     }
 }

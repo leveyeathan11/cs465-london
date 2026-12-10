@@ -8,22 +8,22 @@ const register = async (req, res) => {
         return res.status(400).json({ message: 'All fields are required' });
     }
 
-    const user = new User(
-        {
+    try {
+        const user = new User({
             name: req.body.name, // set username
             email: req.body.email, // set email address
             password: '' // start with empty password
         });
-    user.setPassword(req.body.password); // set password
-    const q = await user.save();
+        user.setPassword(req.body.password); // set password
+        await user.save();
 
-    if (!q) {
-        // database returned no data
-        return res.status(400).json(err);
-    } else {
-        // return new user token
         const token = user.generateJWT();
-        return res.status(200).json(token);
+        return res.status(201).json({ token });
+    } catch (error) {
+        if (error.code === 11000) {
+            return res.status(409).json({ message: 'An account with this email already exists' });
+        }
+        return res.status(500).json({ message: 'Unable to create account' });
     }
 };
 

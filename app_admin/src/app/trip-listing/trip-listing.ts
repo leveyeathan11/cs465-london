@@ -27,6 +27,10 @@ export class TripListing implements OnInit {
     this.router.navigate(['add-trip']);
   }
 
+  public isLoggedIn(): boolean {
+    return this.authenticationService.isLoggedIn();
+  }
+  
   private getStuff(): void { 
     this.tripDataService.getTrips() 
     .subscribe({ 
