@@ -1,5 +1,5 @@
 Sage London
-12 / 17 / 2026
+\n12 / 17 / 2026
 
 ### Compare and contrast the types of frontend development you used in your full stack project, including Express HTML, JavaScript, and the single-page application (SPA). Why did the backend use a NoSQL MongoDB database?
 
